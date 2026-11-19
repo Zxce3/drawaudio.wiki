@@ -2,7 +2,7 @@
 
 Short, hands-on walkthroughs, one per feature. Each takes one to three minutes. Start at [[Getting Started]] if you have never opened the app. Shortcut keys are in [[Keyboard Shortcuts]].
 
-Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song) · [22 Long notes](#22-long-notes)
+Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song) · [22 Long notes](#22-long-notes) · [23 Skins](#23-skins) · [24 Loop length](#24-loop-length)
 
 ---
 
@@ -202,3 +202,21 @@ Notes:
 - Ratchet applies only to single-step notes.
 - MIDI export writes a long note as one MIDI note of that length, and importing a MIDI file turns note durations into long notes.
 - Old songs and share links are unchanged: cells without a tie are still separate notes.
+
+## 23. Skins
+
+A skin changes the colours of the whole app: the grid, notes, playhead, buttons, graphs and visualizer. There are five: **Midnight** (default), **Amber**, **Phosphor**, **Rose** and the light **Daylight**.
+
+![Phosphor skin](images/skin-phosphor.png)
+
+![Daylight skin](images/skin-daylight.png)
+
+1. Press **K** or click the palette button in the top bar to go to the next skin.
+2. Or open Tools → **Skin** and pick one directly.
+3. Your choice is saved in this browser and applied before the page paints, so there is no flash of the old colours.
+
+Skins are only sets of CSS colour variables (`html[data-skin='...']` in `src/app.css`), so every component follows automatically. To add one, add a block with the tokens, an entry in `src/lib/skins.ts`, and it appears in the picker and in the K cycle.
+
+## 24. Loop length
+
+The time readout in the top bar shows the elapsed playing time and, after the slash, the length of one pass through the grid. It follows the tempo and grid size, for example a 64-step grid at 76 bpm shows `/ 0:12.6`.

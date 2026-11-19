@@ -8,13 +8,14 @@ The window has a **top bar** (transport, tempo, grid size, scale), the **grid**,
 
 | Control | What it does |
 | --- | --- |
-| Position / Time / Level | Bar.beat.step readout, elapsed time, output meter |
+| Position / Time / Level | Bar.beat.step readout, elapsed time and the length of one loop (for example `0:02.3 / 0:12.6`), output meter |
 | Play, Record, Erase | Play/stop, record to WAV, erase tool toggle |
 | Undo / Redo | 100 steps |
 | Grid size | 8, 16, 32 or 64 (square). Resizing cuts notes outside the new size |
 | Time signature | 2/4 to 7/4: bar lines and MIDI export |
 | Tap + slider | Tempo 30 to 240 bpm |
 | Scale | One of 18 scales (`[` and `]` step through them) |
+| Palette button | Next skin (K), see [[Tutorials#23-skins]] |
 | Guide | 14-step guided tour (H) |
 | (i) | About dialog with all shortcuts |
 

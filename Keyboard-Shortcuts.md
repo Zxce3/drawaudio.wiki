@@ -39,6 +39,7 @@ One list in `src/lib/shortcuts.ts` drives both the key handler and the help scre
 | Ctrl+S | Save in this browser |
 | Ctrl+E | Export MIDI |
 | V | Cycle the visualizer |
+| K | Next skin (colour theme) |
 | H | Guided tour |
 | ? or F1 | About and shortcuts |
 
