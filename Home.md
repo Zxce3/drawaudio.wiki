@@ -14,7 +14,7 @@
 | Understand how it is built | [[Architecture]] |
 | Understand the sound | [[Audio Engine]], [[Signal Chain]], [[Sound Parameters]], [[Effects]] |
 | Know what a song file contains | [[Data Model]], [[Sharing and Storage]] |
-| Work with other tools | [[MIDI and WAV]] |
+| Work with other tools | [[MIDI and WAV]], [[MCP Server]] (for AI agents) |
 | Add or edit example songs | [[Scales and Pitch]], [[Example Songs]] |
 | Run or change the code | [[Development]], [[Testing and CI]], [[Deployment]] |
 | Know about offline use and SEO | [[PWA and Offline]], [[SEO]] |

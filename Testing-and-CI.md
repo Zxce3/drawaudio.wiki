@@ -2,7 +2,7 @@
 
 ## Unit tests (`bun test`)
 
-19 tests in two files:
+25 tests in three files:
 
 **`tests/core.test.ts`**
 - row pitch: the top row is highest and the range stays audible for every grid size;
@@ -11,6 +11,9 @@
 - the compact form survives sanitizing;
 - MIDI export then import keeps notes;
 - further checks for scales, example songs and storage.
+
+**`tests/mcp.test.ts`**
+- create/edit/describe round trips, validation errors, share-link format, MIDI export and import;
 
 **`tests/seo.test.ts`**
 - titles and descriptions are within sensible lengths, canonical and breadcrumb helpers, JSON-LD escaping, example metadata.

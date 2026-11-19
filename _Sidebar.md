@@ -20,6 +20,7 @@
 - [[Sharing and Storage|Sharing-and-Storage]]
 - [[MIDI and WAV|MIDI-and-WAV]]
 - [[Example Songs|Example-Songs]]
+- [[MCP Server|MCP-Server]]
 
 **Platform**
 - [[Architecture]]
