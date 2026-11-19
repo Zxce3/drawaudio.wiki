@@ -19,7 +19,7 @@ One list in `src/lib/shortcuts.ts` drives both the key handler and the help scre
 | --- | --- |
 | Ctrl+Z | Undo |
 | Ctrl+Shift+Z or Ctrl+Y | Redo |
-| D / E | Draw tool / erase tool |
+| D / L / E | Draw tool / long-note tool / erase tool |
 | Shift+Up / Shift+Down | Transpose the active track |
 | G | Generate a random melody |
 | C | Clear the active track |
@@ -44,7 +44,7 @@ One list in `src/lib/shortcuts.ts` drives both the key handler and the help scre
 
 ## In the grid
 
-Arrow keys move the cursor, **Enter** or **X** toggles a note, **Delete** erases.
+Arrow keys move the cursor, **Enter** or **X** toggles a note, **Shift+Right / Shift+Left** lengthen or shorten the note under the cursor, **Delete** erases. In the mouse, **Shift+drag** makes a long note.
 
 ## How the handler decides
 

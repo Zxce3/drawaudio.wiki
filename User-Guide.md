@@ -20,7 +20,7 @@ The window has a **top bar** (transport, tempo, grid size, scale), the **grid**,
 
 ## Grid
 
-Columns are time, rows are pitch (highest at the top, note names on the left, scale roots highlighted). Click or drag to draw, right-click to erase. With the grid focused you can use arrow keys, **Enter**/**X** and **Delete**. Clicking a cell previews its pitch.
+Columns are time, rows are pitch (highest at the top, note names on the left, scale roots highlighted). Click or drag to draw, right-click to erase. For a note that lasts several steps use the **Long** tool (key `L`) or hold **Shift** while dragging sideways. See [[Tutorials#22-long-notes]]. With the grid focused you can use arrow keys, **Enter**/**X** and **Delete**. Clicking a cell previews its pitch.
 
 ## Tracks
 
