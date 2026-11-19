@@ -21,7 +21,7 @@ Other clients (Claude Desktop, Cursor, ...): add `{ "command": "bun", "args": ["
 | `list_scales` | none | 18 scales with their notes |
 | `list_presets` | none | 8 sound presets and their parameters |
 | `get_param_schema` | none | every sound and effect parameter: type, default, range or choices |
-| `create_song` | `name`, `tempo`, `scale`, `size` (16, 32, 64), `swing`, `effects`, `tracks[]` | new song |
+| `create_song` | `name`, `tempo`, `scale`, `bars` (1 to 64), `rows` (8 to 64), `swing`, `effects`, `tracks[]` | new song |
 | `edit_song` | `song` or `share_link`, `patch` | changed song |
 | `describe_song` | `song` or `share_link` | summary and note-name steps per track |
 | `make_share_link` | `song` or `share_link` | URL |
@@ -45,7 +45,7 @@ Every song result contains `link` (opens it in the app), `summary` (a readable d
 
 Without `~` or `-`, neighbouring steps are separate short notes. `describe_song` writes held notes back with `~`.
 
-`size` 16 is one bar, 32 is two bars, 64 is four bars. Use up to 8 tracks and a preset from `list_presets`, optionally with `sound_overrides` from `get_param_schema.trackSound`.
+`bars` is the song length (1, 2, 4, 8, 16, 32 or 64) and each track needs one string of 16 steps per bar; `rows` is the pitch range (default 32, use 64 with the Chromatic scale). The older `size` (16, 32, 64) still means a square grid of that many rows and steps. Use up to 8 tracks and a preset from `list_presets`, optionally with `sound_overrides` from `get_param_schema.trackSound`.
 
 ### Example call
 
@@ -54,7 +54,8 @@ Without `~` or `-`, neighbouring steps are separate short notes. `describe_song`
   "name": "Rainy Window",
   "tempo": 78,
   "scale": "Dorian",
-  "size": 32,
+  "bars": 2,
+  "rows": 32,
   "effects": { "reverbMix": 0.4, "delayMode": "pingpong", "delayEnabled": true },
   "tracks": [
     { "name": "Keys", "sound": "Bell", "steps": ["D4 . F4 . A4 . . .", "C4 . E4 . G4 . . ."] },

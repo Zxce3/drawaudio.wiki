@@ -11,7 +11,8 @@ The window has a **top bar** (transport, tempo, grid size, scale), the **grid**,
 | Position / Time / Level | Bar.beat.step readout, elapsed time and the length of one loop (for example `0:02.3 / 0:12.6`), output meter |
 | Play, Record, Erase | Play/stop, record to WAV, erase tool toggle |
 | Undo / Redo | 100 steps |
-| Grid size | 8, 16, 32 or 64 (square). Resizing cuts notes outside the new size |
+| Pitch rows | 8, 16, 32 or 64 rows: how many notes the grid spans up and down |
+| Song length | Half a bar up to 64 bars. The grid shows it one page at a time; shortening cuts the end off (Ctrl+Z brings it back) |
 | Time signature | 2/4 to 7/4: bar lines and MIDI export |
 | Tap + slider | Tempo 30 to 240 bpm |
 | Scale | One of 18 scales (`[` and `]` step through them) |
@@ -22,6 +23,12 @@ The window has a **top bar** (transport, tempo, grid size, scale), the **grid**,
 ## Grid
 
 Columns are time, rows are pitch (highest at the top, note names on the left, scale roots highlighted). Click or drag to draw, right-click to erase. For a note that lasts several steps use the **Long** tool (key `L`) or hold **Shift** while dragging sideways. See [[Tutorials#22-long-notes]]. With the grid focused you can use arrow keys, **Enter**/**X** and **Delete**. Clicking a cell previews its pitch.
+
+### Pages
+
+A song longer than one page (32 steps, two bars) shows a strip under the grid: **‹ Page 2 / 4 · Bars 3–4 of 8 ›** with a slider to jump. Bar numbers are drawn along the top of the grid. While the song plays, the grid turns to the page the playhead is on, and the arrow keys move the cursor across page boundaries. Long notes can cross pages.
+
+![Pages](images/song-pages.png)
 
 ## Tracks
 

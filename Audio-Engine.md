@@ -22,7 +22,7 @@ JavaScript timers are not precise enough for music, so scheduling is separated f
 - On each tick `schedule()` queues every step that starts within the next 120 ms: `while (nextTime < ctx.currentTime + 0.12)` it calls `playColumn`, advances the step and adds one step duration.
 - A step is a sixteenth note: `60 / tempo / 4` seconds.
 - `start()` begins 60 ms in the future so the first column is not late.
-- The UI is told about a step only when the audio clock reaches it: a `requestAnimationFrame` pump drains a queue of `{ step, time }` and calls the `onStep` listeners. The playhead therefore matches what you hear, not what was scheduled.
+- The song's steps are its columns (`song.steps`, up to 1,024): `advance()` wraps at that length, so the loop is the whole song. The UI is told about a step only when the audio clock reaches it: a `requestAnimationFrame` pump drains a queue of `{ step, time }` and calls the `onStep` listeners. The playhead therefore matches what you hear, not what was scheduled.
 
 ### Playback patterns
 

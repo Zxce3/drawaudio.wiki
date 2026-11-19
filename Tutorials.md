@@ -2,7 +2,7 @@
 
 Short, hands-on walkthroughs, one per feature. Each takes one to three minutes. Start at [[Getting Started]] if you have never opened the app. Shortcut keys are in [[Keyboard Shortcuts]].
 
-Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song) · [22 Long notes](#22-long-notes) · [23 Skins](#23-skins) · [24 Loop length](#24-loop-length)
+Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song) · [22 Long notes](#22-long-notes) · [23 Skins](#23-skins) · [24 Loop length](#24-loop-length) · [25 Longer songs](#25-make-a-longer-song)
 
 ---
 
@@ -221,3 +221,16 @@ Skins are only sets of CSS colour variables (`html[data-skin='...']` in `src/app
 ## 24. Loop length
 
 The time readout in the top bar shows the elapsed playing time and, after the slash, the length of one pass through the grid. It follows the tempo and grid size, for example a 64-step grid at 76 bpm shows `/ 0:12.6`.
+
+## 25. Make a longer song
+
+The grid used to stop at four bars. Now the **Song length** menu in the top bar goes from half a bar to 64 bars, and **Pitch rows** sets how many notes the grid spans, separately.
+
+1. Open the **Song length** menu and choose, for example, **8 bars**. The readout beside the time shows the new loop length (about 13 seconds at 140 bpm).
+2. Under the grid a page strip appears: **Page 1 / 4 · Bars 1–2 of 8**. Use ‹ and ›, or the slider, to move between pages. Bar numbers are shown along the top of the grid.
+3. Draw as usual on any page. Dragging a note's right-edge handle works at the end of a page too, and a long note can run across the page edge.
+4. Press Play: the grid follows the playhead page by page, and the song loops after the last bar.
+5. Choosing a shorter length cuts the end off. Press **Ctrl+Z** to bring it back.
+6. Share links, saves, MIDI export and the MCP server all carry the full length. Songs from before this feature open exactly as they were.
+
+Tip: with the Chromatic scale choose **64 rows** to cover several octaves.

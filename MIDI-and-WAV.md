@@ -16,7 +16,7 @@ Shortcut: **Ctrl+E**, or Song tab → MIDI → Export.
 
 - Parses format 0 and 1 files with running status, meta events and variable-length quantities; reads tempo and time signature.
 - Notes are quantised to the nearest sixteenth (`tick / (ppq / 4)`).
-- Grid size is the smallest of 8/16/32/64 that fits the last note; later notes are dropped.
+- The song length grows to fit the last note (16 steps up to 1,024); the pitch rows stay as in the current song, and later notes are dropped.
 - Each note maps to the closest row of the current scale (`findRowForMidi`), so out-of-scale notes snap.
 - Durations become long notes (a first cell plus ties); at most 8 tracks are kept; an empty file throws "No notes found".
 

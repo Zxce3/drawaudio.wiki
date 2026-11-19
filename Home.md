@@ -35,7 +35,7 @@
 
 ## Numbers
 
-- Grid sizes 8, 16, 32 and 64 steps (square: rows equal columns)
+- Pitch rows 8, 16, 32 or 64; song length from half a bar up to 64 bars (1,024 steps), shown one page at a time
 - Up to 8 tracks, each with its own voice
 - 18 scales, 8 sound presets, 6 waveforms (including 4 wavetables)
 - 6 delay modes, 3 reverb impulse responses, 7 arpeggio modes

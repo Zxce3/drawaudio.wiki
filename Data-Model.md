@@ -8,7 +8,8 @@ All types live in `src/lib/types.ts`.
 interface Song {
   name: string;            // max 60 chars when loaded
   tempo: number;           // 30 – 240 bpm
-  gridSize: number;        // 8 | 16 | 32 | 64 (square)
+  gridSize: number;        // pitch rows: 8 | 16 | 32 | 64
+  steps: number;           // song length in steps (columns): 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024
   beatsPerBar: number;     // 2 – 7
   scale: string;           // key of SCALES
   pattern: 'forward' | 'backward' | 'bounce' | 'columns' | 'random';
@@ -38,7 +39,7 @@ interface Track {
 }
 ```
 
-The matrix is `gridSize × gridSize` booleans. A note is a `true` cell; a long note is a run of adjacent `true` cells in a row (the engine plays each column, and note length / gate shape the sound).
+The matrix is `gridSize` rows by `steps` columns of booleans. A note is a `true` cell; a long note is a run of adjacent `true` cells in a row (the engine plays each column, and note length / gate shape the sound).
 
 ## Defaults
 
@@ -54,7 +55,9 @@ The matrix is `gridSize × gridSize` booleans. A note is a `true` cell; a long n
 
 ## Compact (stored) form
 
-`toCompact(song)` replaces every matrix with a packed base64url string: one bit per cell, row-major, `bit = row × size + col`, least significant bit first. A 64×64 matrix is 512 bytes (about 683 base64 characters) instead of 4096 booleans.
+`toCompact(song)` replaces every matrix with a packed base64url string: one bit per cell, row-major, `bit = row × size + col`, least significant bit first. A 64-row, 64-step matrix is 512 bytes (about 683 base64 characters) instead of 4096 booleans; the bit index is `row × steps + col`, which is the old square layout when `steps` equals `gridSize`.
+
+**Older songs:** a song without `steps` is read as `steps = gridSize`, so every song and share link saved before song length existed opens exactly as before. A value that is not one of the allowed lengths also falls back to `gridSize`.
 
 ## Held notes (ties)
 
