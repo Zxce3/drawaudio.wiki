@@ -192,8 +192,9 @@ By default every lit cell is its own short note (its length comes from the track
 1. Pick the **Long** tool in Tools → Tool, or press **L**. (While the Draw tool is active you can also hold **Shift** while dragging.)
 2. Press on a cell and drag **sideways** along the row. A preview shows the length. Release to create one note spanning those steps.
 3. Dragging again over an existing note sets a new length. A plain click with the Long tool toggles a single cell like Draw.
-4. With the grid focused, **Shift+Right** lengthens and **Shift+Left** shortens the note under the cursor by one step.
-5. Erase one cell to cut a note: the cell after the erased one starts a new note.
+4. **Resize any note in place:** every note has a small handle on its right edge. Hover it (the cursor becomes a left-right arrow) and drag sideways to stretch or shrink the note, with the Draw or Long tool active. Shrinking removes the steps the note no longer covers, and a click on the handle without dragging works like a normal click on that cell.
+5. With the grid focused, **Shift+Right** lengthens and **Shift+Left** shortens the note under the cursor by one step.
+6. Erase one cell to cut a note: the cell after the erased one starts a new note.
 
 In the picture, the row with the long 4-step note and the 3-step note were drawn with the Long tool, and the bottom row of four separate cells with the normal Draw tool.
 
