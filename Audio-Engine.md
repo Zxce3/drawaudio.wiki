@@ -37,11 +37,11 @@ JavaScript timers are not precise enough for music, so scheduling is separated f
 
 `playColumn(col, time, stepDuration)` for each audible track (muted tracks and, when any solo is set, non-solo tracks are skipped):
 
-1. collect the rows that are on in this column;
+1. collect the rows that start a note in this column (cells tied to the previous column only make that note longer; `heldSteps` gives each note's length);
 2. `expandChords` stacks scale degrees (chord tables such as triad `[0,2,4]`, 7th, 9th, add9, sus2, sus4, power, octave; inversions raise the lowest notes an octave; frequencies are de-duplicated);
 3. if the arpeggiator is on, `arpSequence` builds a pool across the chosen octaves and orders it (up, down, updown, random, pedal, converge, diverge), then the step is split into `arpNotes` slots;
 4. otherwise each frequency plays, repeated `ratchet` times inside the step;
-5. note hold time is `stepDuration * noteLength steps * gate` (or the slot length when arp fit is on).
+5. note hold time is `stepDuration * steps * gate`, where `steps` is the held length of a long note if there is one, otherwise the track's Note length (or the slot length when arp fit is on). With chords or the arpeggiator the longest held note in the column sets the length; ratchet is ignored for long notes.
 
 ## Voices
 

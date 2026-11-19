@@ -38,6 +38,8 @@ Step strings are one string per bar of 16 steps (short bars are padded with rest
 | a number | pitch index counted up from the lowest row |
 | a note name such as `Eb4` | snapped to the nearest pitch of the song's scale (`noteToMidi` + `findRowForMidi`) |
 | `a,b` | several notes at once |
+| `C4~` | hold `C4` from the previous step (a long note: `C4 C4~ C4~` lasts 3 steps) |
+| `-` | hold every note of the previous step |
 
 `parseSteps` expands a track into one token per grid column; `sound` is a preset name or `[preset, overrides]` which merges `SOUND_PRESETS[name]` with partial `SoundParams`.
 

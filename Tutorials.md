@@ -2,7 +2,7 @@
 
 Short, hands-on walkthroughs, one per feature. Each takes one to three minutes. Start at [[Getting Started]] if you have never opened the app. Shortcut keys are in [[Keyboard Shortcuts]].
 
-Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song)
+Contents: [1 First melody](#1-your-first-melody) · [2 Tempo and scale](#2-tempo-grid-size-and-scale) · [3 Tracks](#3-layering-tracks) · [4 Sound design](#4-design-a-sound) · [5 Envelopes](#5-envelopes-and-filters) · [6 Wavetables, FM, unison](#6-wavetable-fm-and-unison) · [7 Arpeggiator](#7-arpeggiator) · [8 Chords](#8-chords) · [9 Groove](#9-groove-swing-ratchet-glide-humanize) · [10 Playback patterns](#10-playback-patterns) · [11 Reverb and delay](#11-reverb-and-delay) · [12 Creative FX](#12-creative-effects) · [13 Sidechain](#13-sidechain-pumping) · [14 Pattern generator](#14-pattern-generator-and-transpose) · [15 Save and share](#15-save-and-share) · [16 MIDI](#16-midi-export-and-import) · [17 Record audio](#17-record-a-wav) · [18 Examples](#18-example-songs) · [19 Visualizer](#19-visualizer) · [20 Offline](#20-install-and-use-offline) · [21 Build a song](#21-build-a-full-song) · [22 Long notes](#22-long-notes)
 
 ---
 
@@ -182,3 +182,23 @@ A complete recipe, about five minutes:
 6. FX: delay *Ping-pong* synced to 1/8, reverb mix 0.25, sidechain 1/4 at 0.5.
 7. Seq: swing 0.58 and a little humanize.
 8. Save (Ctrl+S), copy a share link, and record or export it.
+
+## 22. Long notes
+
+By default every lit cell is its own short note (its length comes from the track's *Note length* and *Gate*). A **long note** is one note that is played once and held across several steps, like a piano-roll note you stretch.
+
+![Long notes on the grid](images/long-notes.png)
+
+1. Pick the **Long** tool in Tools → Tool, or press **L**. (While the Draw tool is active you can also hold **Shift** while dragging.)
+2. Press on a cell and drag **sideways** along the row. A preview shows the length. Release to create one note spanning those steps.
+3. Dragging again over an existing note sets a new length. A plain click with the Long tool toggles a single cell like Draw.
+4. With the grid focused, **Shift+Right** lengthens and **Shift+Left** shortens the note under the cursor by one step.
+5. Erase one cell to cut a note: the cell after the erased one starts a new note.
+
+In the picture, the row with the long 4-step note and the 3-step note were drawn with the Long tool, and the bottom row of four separate cells with the normal Draw tool.
+
+Notes:
+- Chords and the arpeggiator use the longest held note in the column for their length.
+- Ratchet applies only to single-step notes.
+- MIDI export writes a long note as one MIDI note of that length, and importing a MIDI file turns note durations into long notes.
+- Old songs and share links are unchanged: cells without a tie are still separate notes.

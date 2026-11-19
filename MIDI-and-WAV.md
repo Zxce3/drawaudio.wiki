@@ -7,7 +7,7 @@ Standard MIDI File, **format 1**, 480 PPQ. One grid column is a sixteenth note (
 - Track 0 is the conductor: song name, tempo (`60,000,000 / bpm` µs per quarter) and time signature (`beatsPerBar / 4`).
 - Each song track becomes one MIDI track on its own channel (channel 10, the drum channel, is skipped).
 - Each row's pitch comes from `getRowPitch(scale, gridSize, row).midi` ([[Scales and Pitch]]).
-- Runs of adjacent cells in a row become one note (note-on at the first column, note-off after the last), velocity 96.
+- A note is its first cell plus the cells tied to it (long notes, see [[Data Model]]). Note-on at the first column, note-off after its last step, velocity 96. Neighbouring cells without ties are separate notes, exactly as they play.
 - Events are sorted by tick, with note-offs before note-ons at the same tick.
 
 Shortcut: **Ctrl+E**, or Song tab → MIDI → Export.
@@ -18,7 +18,7 @@ Shortcut: **Ctrl+E**, or Song tab → MIDI → Export.
 - Notes are quantised to the nearest sixteenth (`tick / (ppq / 4)`).
 - Grid size is the smallest of 8/16/32/64 that fits the last note; later notes are dropped.
 - Each note maps to the closest row of the current scale (`findRowForMidi`), so out-of-scale notes snap.
-- Durations become runs of cells; at most 8 tracks are kept; an empty file throws "No notes found".
+- Durations become long notes (a first cell plus ties); at most 8 tracks are kept; an empty file throws "No notes found".
 
 Imports are limited by the grid: no velocity, pitch bend, controller data, or sub-sixteenth timing.
 

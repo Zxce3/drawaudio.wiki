@@ -28,6 +28,7 @@ interface Track {
   id: string;
   name: string;            // max 40 chars
   matrix: boolean[][];     // [row][col], row 0 = highest pitch
+  ties: boolean[][];       // ties[row][col]: this cell continues the note before it (a held note)
   params: SoundParams;     // see [[Sound Parameters]]
   volume: number;          // 0 – 1
   pan: number;             // -1 – 1
@@ -54,3 +55,12 @@ The matrix is `gridSize × gridSize` booleans. A note is a `true` cell; a long n
 ## Compact (stored) form
 
 `toCompact(song)` replaces every matrix with a packed base64url string: one bit per cell, row-major, `bit = row × size + col`, least significant bit first. A 64×64 matrix is 512 bytes (about 683 base64 characters) instead of 4096 booleans.
+
+## Held notes (ties)
+
+A note is a lit cell plus the cells tied to it. `ties[r][c]` is true when cell `(r, c)` is the continuation of `(r, c-1)`; a note's length in steps is `heldSteps(ties, row, col)`. Rules:
+
+- a tie is only valid when both its cell and the previous cell are lit (`cleanTies` removes any other tie when data is loaded);
+- erasing or redrawing a cell clears its tie and the tie of the cell after it;
+- the compact form stores `ties` (packed like `matrix`) only for tracks that have any, so songs without held notes keep the exact old format and links;
+- the audio engine starts a voice only on the first cell of a note and holds it for `heldSteps` steps (explicit length wins over the track's Note length and ratchet), and MIDI export and import use the same rule.

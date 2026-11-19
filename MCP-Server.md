@@ -40,6 +40,10 @@ Every song result contains `link` (opens it in the app), `summary` (a readable d
 | `Eb4`, `C#3` | note name, snapped to the nearest pitch of the song's scale |
 | `7` | pitch index counted up from the lowest row |
 | `C4,E4,G4` | several notes at once |
+| `C4~` | hold `C4` from the previous step: `C4 C4~ C4~ C4~` is one note lasting 4 steps |
+| `-` | hold every note of the previous step: `C4 - - -` |
+
+Without `~` or `-`, neighbouring steps are separate short notes. `describe_song` writes held notes back with `~`.
 
 `size` 16 is one bar, 32 is two bars, 64 is four bars. Use up to 8 tracks and a preset from `list_presets`, optionally with `sound_overrides` from `get_param_schema.trackSound`.
 
